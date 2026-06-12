@@ -1,0 +1,651 @@
+/* ============================================
+   TOCABOIRES — estètica hand-drawn / sketch / zine
+   Colors: negre, blanc i #94FEF5
+   ============================================ */
+
+@font-face {
+  font-family: 'Special Elite';
+  src: url('Fonts/Special_Elite/SpecialElite-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Fredericka the Great';
+  src: url('Fonts/Fredericka_the_Great/FrederickatheGreat-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Amatic SC';
+  src: url('Fonts/Amatic_SC/AmaticSC-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Amatic SC';
+  src: url('Fonts/Amatic_SC/AmaticSC-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Cabin Sketch';
+  src: url('Fonts/Cabin_Sketch/CabinSketch-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Cabin Sketch';
+  src: url('Fonts/Cabin_Sketch/CabinSketch-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --tinta: #0d0d0d;
+  --papel: #ffffff;
+  --marcador: #94FEF5;
+  --hachura: rgba(13, 13, 13, 0.14);
+  --hachura-clara: rgba(255, 255, 255, 0.16);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  background-image: radial-gradient(rgba(13,13,13,0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- tipografia ---------- */
+h1, h2, h3 { font-family: 'Fredericka the Great', cursive; font-weight: 400; line-height: 1.1; }
+h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+
+.eyebrow {
+  font-family: 'Amatic SC', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* marca-textos #94FEF5 — la firma del lloc (text sempre negre per contrast) */
+.marca {
+  background: linear-gradient(100deg,
+    transparent 1%, var(--marcador) 4%,
+    var(--marcador) 95%, transparent 98%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 .25em;
+  color: var(--tinta);
+}
+
+/* ---------- traç dibuixat a mà ---------- */
+.rabisco {
+  border: 2.5px solid currentColor;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+.rabisco-2 {
+  border: 2.5px solid currentColor;
+  border-radius: 15px 255px 15px 225px / 225px 15px 255px 15px;
+}
+
+/* farciment d'hachures (línies de ploma) */
+.hachura {
+  background-image: repeating-linear-gradient(
+    104deg, transparent 0 4px, var(--hachura) 4px 5.5px);
+}
+.hachura-marcador {
+  background-color: var(--marcador);
+  background-image: repeating-linear-gradient(
+    76deg, transparent 0 5px, rgba(13,13,13,0.18) 5px 6.5px);
+  color: var(--tinta);
+}
+
+/* ---------- zones fosques: fons negre, lletres blanques ---------- */
+.fosc {
+  background-color: var(--tinta);
+  color: var(--papel);
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.fosc > section {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+/* cinta adhesiva de zine */
+.fita { position: relative; }
+.fita::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 28px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--marcador);
+  opacity: .85;
+  border-left: 2px dashed rgba(13,13,13,.35);
+  border-right: 2px dashed rgba(13,13,13,.35);
+}
+
+/* ---------- layout ---------- */
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* ---------- navegació (NEGRA) ---------- */
+header.topo {
+  border-bottom: 3px solid var(--marcador);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topo-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .7rem 1.25rem;
+  max-width: 1060px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+.topo-logo img { height: 34px; width: auto; }
+nav.menu { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+nav.menu a {
+  font-family: 'Amatic SC', cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: .15rem .8rem;
+  border: 2px solid transparent;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+nav.menu a:hover { border-color: var(--papel); }
+nav.menu a.ativo { background: var(--marcador); border-color: var(--marcador); color: var(--tinta); }
+
+/* selector d'idioma al header */
+.idiomes { position: relative; display: flex; align-items: center; margin-left: .6rem; }
+.idiomes a {
+  display: inline-flex;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 6px 2px 7px 3px;
+  line-height: 0;
+}
+.idiomes a.ativo { opacity: 1; border-color: var(--marcador); cursor: pointer; }
+.idiomes svg { width: 30px; height: 20px; display: block; }
+
+/* flags não-ativas: escondidas, aparecem como dropdown ao clicar */
+.idiomes a:not(.ativo) {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity .15s ease, transform .15s ease;
+  background: var(--tinta);
+  border-color: transparent;
+  z-index: 20;
+}
+.idiomes.aberto a:not(.ativo) {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.idiomes a:not(.ativo):hover { border-color: var(--papel); }
+
+/* ---------- hero (NEGRE) ---------- */
+.hero {
+  padding: clamp(3rem, 8vw, 6rem) 0 3.5rem;
+  text-align: center;
+}
+.hero-logo { width: min(680px, 92%); margin: 0 auto 1.6rem; }
+.hero .tagline {
+  font-family: 'Fredericka the Great', cursive;
+  font-size: clamp(1.9rem, 5vw, 3.1rem);
+  margin: 1.2rem 0 .4rem;
+  line-height: 1.35;
+}
+.hero .tagline .palavra { display: inline-block; }
+.hero .tagline .palavra:nth-child(3n+1) { transform: rotate(-2.5deg) translateY(1px); }
+.hero .tagline .palavra:nth-child(3n+2) { transform: rotate(2deg) translateY(-2px); }
+.hero .tagline .palavra:nth-child(3n)   { transform: rotate(-1.2deg) translateY(2px); }
+.hero .sub { font-size: 1rem; max-width: 46ch; margin: .6rem auto 2rem; }
+.sublinhado { display: block; width: min(360px, 70%); margin: .4rem auto 0; }
+
+.botoes { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.botao {
+  font-family: 'Amatic SC', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: .45rem 1.6rem;
+  border: 2.5px solid currentColor;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: transparent;
+  transition: transform .12s ease;
+  display: inline-block;
+}
+.botao:hover { transform: rotate(-1.5deg) scale(1.04); }
+.botao.cheio { background: var(--marcador); color: var(--tinta); border-color: var(--marcador); }
+
+/* ---------- seccions ---------- */
+section { padding: 3.2rem 0; }
+.titulo-secao { text-align: center; margin-bottom: 2.2rem; }
+.titulo-secao .eyebrow { display: block; margin-bottom: .2rem; }
+
+/* ---------- targetes de zine ---------- */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem;
+}
+@media (max-width: 640px) {
+  .grade { grid-template-columns: 1fr; }
+  .topo-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: .4rem;
+    padding: .6rem 1rem;
+  }
+  nav.menu {
+    justify-content: center;
+  }
+  nav.menu a {
+    font-size: 1.25rem;
+    padding: .1rem .6rem;
+  }
+}
+.cartao { padding: 1.4rem 1.3rem 1.5rem; position: relative; }
+.cartao:nth-child(odd)  { transform: rotate(-1deg); }
+.cartao:nth-child(even) { transform: rotate(1.2deg); }
+.cartao h3 { margin-bottom: .5rem; }
+.cartao .preco {
+  font-family: 'Amatic SC', cursive;
+  font-size: 1.8rem;
+  font-weight: 700;
+  display: inline-block;
+  margin-top: .6rem;
+  padding: 0 .5rem;
+  background: var(--marcador);
+  color: var(--tinta);
+}
+
+/* ---------- horari ---------- */
+.horario-tabela { max-width: 480px; margin: 0 auto; border-collapse: collapse; width: 100%; }
+.horario-tabela td { padding: .55rem .9rem; border-bottom: 2px dashed rgba(13,13,13,.35); }
+.fosc .horario-tabela td { border-bottom-color: rgba(255,255,255,.4); }
+.horario-tabela td:last-child { text-align: right; font-family: 'Amatic SC', cursive; font-size: 1.5rem; font-weight: 700; }
+.horario-tabela tr.fechado td { opacity: .45; text-decoration: line-through; }
+
+/* ---------- ressenyes ---------- */
+.depo {
+  max-width: 720px;
+  margin: 0 auto 1.8rem;
+  padding: 1.6rem 1.8rem 1.3rem;
+  position: relative;
+}
+.depo::before {
+  content: "“";
+  position: absolute;
+  top: -1.4rem;
+  left: .8rem;
+  font-family: 'Fredericka the Great', cursive;
+  font-size: 4.5rem;
+  background: var(--papel);
+  padding: 0 .3rem;
+  line-height: 1;
+}
+.fosc .depo::before { background: var(--tinta); }
+.depo cite {
+  display: block;
+  margin-top: .8rem;
+  font-style: normal;
+  font-family: 'Amatic SC', cursive;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ---------- pàgina de la carta ---------- */
+.carta-secao { margin-bottom: 3rem; }
+.carta-secao > h2 { margin-bottom: .3rem; }
+.carta-secao .trad {
+  font-family: 'Amatic SC', cursive;
+  font-size: 1.5rem;
+  letter-spacing: .08em;
+  margin-bottom: 1.4rem;
+  display: block;
+}
+.prato {
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+  padding: .85rem 0;
+  border-bottom: 2px dashed rgba(13,13,13,.3);
+}
+.prato:last-child { border-bottom: none; }
+.prato .info { flex: 1; }
+.prato .nome { font-family: 'Cabin Sketch', cursive; font-size: 1.15rem; display: block; }
+.prato .desc { font-size: .88rem; opacity: .85; }
+.prato .alerg { font-size: .8rem; }
+.prato .preco {
+  font-family: 'Amatic SC', cursive;
+  font-size: 1.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--marcador);
+  color: var(--tinta);
+  padding: 0 .45rem;
+  transform: rotate(-2deg);
+}
+.estrela { background: var(--marcador); color: var(--tinta); padding: 0 .3rem; }
+
+.legenda { font-size: .85rem; padding: 1rem 1.2rem; margin-bottom: 2.5rem; }
+
+/* vins */
+.vinhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.4rem; }
+.vinho-grupo { padding: 1.2rem 1.2rem 1rem; }
+.vinho-grupo h3 { margin-bottom: .7rem; }
+.vinho-grupo ul { list-style: none; }
+.vinho-grupo li {
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .3rem 0;
+  font-size: .9rem;
+  border-bottom: 1.5px dotted rgba(13,13,13,.35);
+}
+.vinho-grupo li:last-child { border-bottom: none; }
+.vinho-grupo li b { font-weight: 400; font-family: 'Cabin Sketch', cursive; }
+
+/* ---------- contacte ---------- */
+.contato-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.8rem; align-items: start; }
+.contato-bloco { padding: 1.5rem 1.4rem; }
+.contato-bloco h3 { margin-bottom: .8rem; }
+.contato-bloco ul { list-style: none; }
+.contato-bloco li { padding: .35rem 0; }
+.facilidades { list-style: none; columns: 2; gap: 1.5rem; max-width: 640px; margin: 0 auto; }
+.facilidades li { break-inside: avoid; padding: .45rem 0 .45rem 1.7rem; position: relative; }
+.facilidades li::before {
+  content: "✗";
+  position: absolute;
+  left: 0;
+  font-family: 'Fredericka the Great', cursive;
+  font-size: 1.2rem;
+}
+
+/* ---------- faixes divisòries ---------- */
+.faixa {
+  padding: 2.4rem 0;
+  text-align: center;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+.faixa .frase {
+  font-family: 'Fredericka the Great', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  display: inline-block;
+  padding: .3rem 1.2rem;
+  transform: rotate(-1deg);
+  border: 2.5px solid currentColor;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+/* faixa NEGRA amb hachures blanques */
+.faixa.fosc {
+  background-image: repeating-linear-gradient(
+    104deg, transparent 0 4px, var(--hachura-clara) 4px 5.5px);
+}
+.faixa.fosc .frase { background: var(--tinta); }
+.faixa.hachura-marcador .frase { background: var(--marcador); border-color: var(--tinta); }
+
+/* ---------- peu de pàgina (NEGRE) ---------- */
+footer {
+  border-top: 3px solid var(--marcador);
+  padding: 2.5rem 0 2rem;
+  text-align: center;
+}
+footer .logo-rodape { width: 240px; margin: 0 auto 1rem; }
+footer .links { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
+footer .creditos { font-size: .8rem; opacity: .7; margin-top: 1.2rem; }
+
+/* ---------- pàgina de selecció d'idioma ---------- */
+.selector {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4rem;
+  padding: 3rem 1.25rem;
+  text-align: center;
+}
+.selector .hero-logo { width: min(560px, 92%); margin-bottom: 0; }
+.selector h1 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  line-height: 1.3;
+}
+.selector .opcoes { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+.opcao-idioma {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .9rem;
+  padding: 1.8rem 2.6rem 1.4rem;
+  text-decoration: none;
+  transition: transform .15s ease;
+  background: transparent;
+}
+.opcao-idioma:hover { transform: rotate(-1.5deg) scale(1.05); background: rgba(148,254,245,.08); }
+.opcao-idioma svg { width: 120px; height: 80px; border: 2.5px solid var(--papel); border-radius: 8px 3px 9px 4px; }
+.opcao-idioma .nome-idioma {
+  font-family: 'Amatic SC', cursive;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.opcao-idioma:hover .nome-idioma { background: var(--marcador); color: var(--tinta); padding: 0 .5rem; }
+.selector .nota { font-size: .85rem; opacity: .7; }
+
+/* ---------- responsive / accessibilitat ---------- */
+@media (max-width: 600px) {
+  .facilidades { columns: 1; }
+  .cartao:nth-child(odd), .cartao:nth-child(even) { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .botao, .botao:hover, .opcao-idioma, .opcao-idioma:hover { transform: none; transition: none; }
+}
+
+/* ============================================
+   ICONES SVG (traç de ploma, sense emojis)
+   ============================================ */
+.ico {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.13em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+h2 .ico, h3 .ico { vertical-align: -0.1em; margin-right: .12em; }
+.alerg .ico { width: 1.15em; height: 1.15em; margin-right: .3em; opacity: .8; }
+.legenda .ico { width: 1.2em; height: 1.2em; margin: 0 .15em 0 .35em; }
+.facilidades .ico { width: 1.25em; height: 1.25em; margin-right: .5em; }
+.estrela .ico, .badge .ico { width: 1em; height: 1em; }
+.badge { white-space: nowrap; }
+
+/* ============================================
+   FOTOS POLAROID / ZINE
+   ============================================ */
+.polaroid {
+  background: var(--papel);
+  color: var(--tinta);
+  border: 2.5px solid var(--tinta);
+  border-radius: 6px 2px 8px 3px;
+  padding: .6rem .6rem .35rem;
+  margin: 0;
+  transform: rotate(-2deg);
+  transition: transform .25s ease;
+  box-shadow: 4px 5px 0 rgba(13,13,13,.18);
+}
+.polaroid img {
+  border: 1.5px solid rgba(13,13,13,.25);
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.polaroid figcaption {
+  font-family: 'Amatic SC', cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  text-align: center;
+  padding-top: .45rem;
+  line-height: 1.2;
+}
+.polaroid.sem-legenda { padding: .6rem; }
+.polaroid:hover { transform: rotate(0deg) scale(1.03); }
+.fosc .polaroid { box-shadow: 4px 5px 0 rgba(148,254,245,.25); border-color: var(--papel); }
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2rem;
+  align-items: center;
+}
+.galeria .polaroid:nth-child(2) { transform: rotate(1.6deg); }
+.galeria .polaroid:nth-child(3) { transform: rotate(-1.2deg); }
+.galeria .polaroid.sem-legenda { padding: .6rem; }
+.polaroid:hover { transform: rotate(0deg) scale(1.03); }
+
+/* secció de les mestresses amb fotos */
+.donas-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2.4rem;
+  align-items: center;
+}
+/* leque de cartes de joc */
+.donas-fotos {
+  position: relative;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: .6rem 0;
+}
+.donas-fotos .polaroid { width: 80%; }
+.donas-fotos .polaroid:nth-child(1) {
+  transform: rotate(-7deg);
+  position: relative;
+  z-index: 1;
+}
+.donas-fotos .polaroid:nth-child(2) {
+  transform: rotate(6deg);
+  margin: -58% 0 0 20%;
+  position: relative;
+  z-index: 2;
+}
+.donas-fotos .polaroid:hover { transform: rotate(0deg) scale(1.05); z-index: 3; }
+
+.foto-destaque { max-width: 720px; margin: 0 auto 2.6rem; }
+.foto-destaque .polaroid { transform: rotate(-1.2deg); }
+
+/* ============================================
+   ANIMACIONS
+   ============================================ */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pintar {
+  from { background-size: 0% 100%; }
+  to   { background-size: 100% 100%; }
+}
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-7px) rotate(1deg); }
+}
+
+/* entrada del hero (en carregar la pàgina) */
+.anim-entrada { animation: aparecer .8s ease both; }
+.anim-1 { animation-delay: .05s; }
+.anim-2 { animation-delay: .25s; }
+.anim-3 { animation-delay: .45s; }
+.anim-4 { animation-delay: .65s; }
+
+/* marca-textos que es pinta sol */
+.marca-anim {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: pintar 1s ease .8s both;
+}
+
+/* reveal en fer scroll (només si hi ha JS) */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.visivel { opacity: 1; transform: translateY(0); }
+
+/* micro-interaccions */
+.cartao { transition: transform .25s ease; }
+.cartao:hover { transform: rotate(0deg) translateY(-5px); }
+.opcao-idioma svg { animation: flutuar 4s ease-in-out infinite; }
+.opcao-idioma:nth-child(2) svg { animation-delay: 2s; }
+
+@media (max-width: 700px) {
+  .donas-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-entrada, .marca-anim, .opcao-idioma svg { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .cartao, .cartao:hover, .polaroid, .polaroid:hover { transition: none; }
+}
+
+/* ---------- transição suave entre páginas ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
